@@ -1,0 +1,22 @@
+digraph G { graph [pad=.3, labelloc=t, fontsize=22, fontname="DejaVu Sans", label="Обновление товара"]; node [style=filled,fillcolor="#edf3ff",color="#5577ac",fontname="DejaVu Sans",fontsize=12]; edge [fontname="DejaVu Sans",fontsize=11];
+a [label="Начало",shape=oval];
+b [label="Администратор?",shape=diamond];
+c [label="Ввод новых данных",shape=box];
+d [label="Данные корректны?",shape=diamond];
+f [label="UPDATE products",shape=box];
+i [label="Изменения сохранены?",shape=diamond];
+g [label="Сообщение об ошибке",shape=box];
+j [label="Сообщение об успехе",shape=box];
+h [label="Конец",shape=oval];
+a -> b [label=""];
+b -> c [label="Да"];
+b -> g [label="Нет"];
+c -> d [label=""];
+d -> g [label="Нет"];
+d -> f [label="Да"];
+f -> i [label=""];
+i -> g [label="Нет"];
+i -> j [label="Да"];
+g -> h [label=""];
+j -> h [label=""];
+}

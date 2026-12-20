@@ -1,0 +1,16 @@
+digraph G { graph [pad=.3, labelloc=t, fontsize=22, fontname="DejaVu Sans", label="Авторизация"]; node [style=filled,fillcolor="#edf3ff",color="#5577ac",fontname="DejaVu Sans",fontsize=12]; edge [fontname="DejaVu Sans",fontsize=11];
+a [label="Начало",shape=oval];
+b [label="Ввод почты и пароля",shape=box];
+c [label="Данные верны?",shape=diamond];
+d [label="Ошибка входа",shape=box];
+f [label="Создать сессию",shape=box];
+g [label="Открыть каталог",shape=box];
+h [label="Конец",shape=oval];
+a -> b [label=""];
+b -> c [label=""];
+c -> d [label="Нет"];
+d -> h [label=""];
+c -> f [label="Да"];
+f -> g [label=""];
+g -> h [label=""];
+}

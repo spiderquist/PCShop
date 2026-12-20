@@ -1,0 +1,19 @@
+digraph G { graph [pad=.3, labelloc=t, fontsize=22, fontname="DejaVu Sans", label="Добавление в корзину"]; node [style=filled,fillcolor="#edf3ff",color="#5577ac",fontname="DejaVu Sans",fontsize=12]; edge [fontname="DejaVu Sans",fontsize=11];
+a [label="Начало",shape=oval];
+b [label="Покупатель вошёл?",shape=diamond];
+c [label="Выбор товара и количества",shape=box];
+d [label="Количество допустимо и есть товар?",shape=diamond];
+f [label="Добавить или увеличить количество",shape=box];
+g [label="Сообщение об ошибке",shape=box];
+j [label="Товар в корзине",shape=box];
+h [label="Конец",shape=oval];
+a -> b [label=""];
+b -> c [label="Да"];
+b -> g [label="Нет"];
+c -> d [label=""];
+d -> f [label="Да"];
+d -> g [label="Нет"];
+f -> j [label=""];
+g -> h [label=""];
+j -> h [label=""];
+}

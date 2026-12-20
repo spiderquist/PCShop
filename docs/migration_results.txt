@@ -1,0 +1,10 @@
+Миграция завершена. Количество записей:
+roles: 3
+users: 4
+categories: 5
+brands: 6
+products: 6
+order_statuses: 4
+orders: 4
+order_items: 7
+cart_items: 0

@@ -1,0 +1,8 @@
+order_no,date,customer,email,product,category,brand,price,stock,quantity,status
+1001,2026-12-01,Андрей,customer@example.com,Ryzen 7 9800X3D,Процессоры,AMD,48000,8,1,Новый
+1001,2026-12-01,Андрей,customer@example.com,RTX 5080,Видеокарты,NVIDIA,165000,5,1,Новый
+1002,2026-12-02,Елена,elena@example.com,Kingston Fury 32 ГБ,Оперативная память,Kingston,8500,20,2,В обработке
+1002,2026-12-02,Елена,elena@example.com,SSD NVMe 2 ТБ,Накопители,Samsung,14500,12,1,В обработке
+1003,2026-12-03,Андрей,customer@example.com,Ryzen 7 9800X3D,Процессоры,AMD,48000,8,1,Завершён
+1003,2026-12-03,Андрей,customer@example.com,Блок питания 850 Вт,Блоки питания,DeepCool,11000,10,1,Завершён
+1004,2026-12-04,Елена,elena@example.com,Core i5-14600KF,Процессоры,Intel,24000,7,1,Новый

@@ -1,0 +1,7 @@
+digraph ER {
+graph [rankdir=LR,bgcolor="white",pad=.3,nodesep=.38,ranksep=.7,label="ER-диаграмма · PC Shop",labelloc=t,fontsize=22,fontname="DejaVu Sans"];
+node [shape=record,style=filled,fillcolor="#edf3ff",color="#5577ac",fontname="DejaVu Sans",fontsize=12];
+edge [color="#5577ac",fontname="DejaVu Sans",fontsize=10];
+roles[label="{roles|PK id\lname\l}"]; users[label="{users|PK id\lname\lemail\lpassword_hash\lFK role_id\l}"]; categories[label="{categories|PK id\lname\l}"]; brands[label="{brands|PK id\lname\l}"]; products[label="{products|PK id\lname\lFK category_id\lFK brand_id\lprice\lstock\l}"]; order_statuses[label="{order_statuses|PK id\lname\l}"]; orders[label="{orders|PK id\lFK user_id\lFK status_id\lcreated_at\l}"]; order_items[label="{order_items|PK/FK order_id\lPK/FK product_id\lquantity\lunit_price\l}"]; cart_items[label="{cart_items|PK/FK user_id\lPK/FK product_id\lquantity\l}"];
+roles -> users [label="1 : N"]; users -> orders [label="1 : N"]; order_statuses -> orders [label="1 : N"]; categories -> products [label="1 : N"]; brands -> products [label="1 : N"]; products -> order_items [label="1 : N"]; orders -> order_items [label="1 : N"]; products -> cart_items [label="1 : N"]; users -> cart_items [label="1 : N"];
+}

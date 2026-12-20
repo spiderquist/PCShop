@@ -1,0 +1,16 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE roles(id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL);
+CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE NOT NULL,
+ password_hash TEXT NOT NULL, role_id INTEGER NOT NULL REFERENCES roles(id));
+CREATE TABLE categories(id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL);
+CREATE TABLE brands(id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL);
+CREATE TABLE products(id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL,
+ category_id INTEGER NOT NULL REFERENCES categories(id), brand_id INTEGER NOT NULL REFERENCES brands(id),
+ price INTEGER NOT NULL CHECK(price > 0), stock INTEGER NOT NULL CHECK(stock >= 0));
+CREATE TABLE order_statuses(id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL);
+CREATE TABLE orders(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id),
+ status_id INTEGER NOT NULL REFERENCES order_statuses(id), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE order_items(order_id INTEGER NOT NULL REFERENCES orders(id), product_id INTEGER NOT NULL REFERENCES products(id),
+ quantity INTEGER NOT NULL CHECK(quantity > 0), unit_price INTEGER NOT NULL CHECK(unit_price > 0), PRIMARY KEY(order_id, product_id));
+CREATE TABLE cart_items(user_id INTEGER NOT NULL REFERENCES users(id), product_id INTEGER NOT NULL REFERENCES products(id),
+ quantity INTEGER NOT NULL CHECK(quantity > 0), PRIMARY KEY(user_id, product_id));
