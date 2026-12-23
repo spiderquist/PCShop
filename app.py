@@ -1,4 +1,3 @@
-"""Локальное учебное веб-приложение. Запуск: python app.py."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs, urlencode
 from http.cookies import SimpleCookie
@@ -7,6 +6,7 @@ import secrets
 import sqlite3
 from database import ROOT, DB_PATH, connect, catalog, authenticate, add_to_cart, checkout
 from migrate import migrate
+from cpp_calculator import calculate_order_total
 
 SESSIONS = {}
 def e(value):
@@ -32,7 +32,7 @@ def page(title, content, user=None, message="", error=False):
     notice = f'<div class="notice {"error" if error else ""}">{e(message)}</div>' if message else ""
     return f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} — PC Shop</title><link rel="stylesheet" href="/style.css"></head>
     <body><header><a href="/"><strong>PC Shop</strong></a><nav>{nav}</nav><div class="account">{account}</div></header>
-    <main>{notice}{content}</main><footer>PC Shop · Учебный проект</footer></body></html>'''
+<main>{notice}{content}</main></body></html>'''
 
 class Handler(BaseHTTPRequestHandler):
     def send_html(self, title, content, user=None, message="", error=False, status=200):
@@ -42,7 +42,6 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length",str(len(body)))
         self.end_headers()
         self.wfile.write(body)
-
     def redirect(self, path, message="", error=False, cookie=None):
         target = path + (("?" + urlencode({"message":message,"error":int(error)})) if message else "")
         self.send_response(303)
@@ -110,7 +109,7 @@ class Handler(BaseHTTPRequestHandler):
                 items = db.execute("""SELECT c.*, p.name, p.price FROM cart_items c JOIN products p
                                       ON p.id=c.product_id WHERE c.user_id=?""",(user["id"],)).fetchall()
                 rows = "".join(f'<tr><td>{e(i["name"])}</td><td>{money(i["price"])}</td><td>{i["quantity"]}</td><td>{money(i["price"]*i["quantity"])}</td><td><form method="post" action="/cart/remove"><input type="hidden" name="id" value="{i["product_id"]}"><button class="secondary">Удалить</button></form></td></tr>' for i in items)
-                total = sum(i["price"]*i["quantity"] for i in items)
+                total = calculate_order_total((i["price"], i["quantity"]) for i in items)
                 self.send_html("Корзина",f'<h1>Корзина</h1><div class="panel scroll"><table><tr><th>Товар</th><th>Цена</th><th>Количество</th><th>Сумма</th><th></th></tr>{rows}</table><p class="total">Итого: {money(total)}</p><form method="post" action="/checkout"><button>Оформить заказ</button></form></div>',user,message,error)
             elif url.path == "/orders":
                 if not self.allowed(user,["customer","admin","manager"]): return
@@ -127,7 +126,7 @@ class Handler(BaseHTTPRequestHandler):
                     items = db.execute("""SELECT i.*, p.name FROM order_items i JOIN products p
                                           ON p.id=i.product_id WHERE order_id=?""",(o["id"],)).fetchall()
                     names = "<br>".join(f'{e(i["name"])} × {i["quantity"]}' for i in items)
-                    total = sum(i["quantity"]*i["unit_price"] for i in items)
+                    total = calculate_order_total((i["unit_price"], i["quantity"]) for i in items)
                     edit = ""
                     if user["role"] != "customer":
                         edit = f'<form method="post" action="/orders/status"><input type="hidden" name="id" value="{o["id"]}"><select name="status">{options(statuses,o["status_id"])}</select><button>Сохранить</button></form>'

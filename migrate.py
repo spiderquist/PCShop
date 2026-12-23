@@ -1,4 +1,3 @@
-"""Создание схемы и перенос исходных данных из CSV."""
 import csv
 import argparse
 from contextlib import closing

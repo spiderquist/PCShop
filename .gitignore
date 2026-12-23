@@ -3,3 +3,9 @@ __pycache__/
 shop.db
 shop.db-*
 .DS_Store
+__MACOSX/
+*.dylib
+*.so
+*.dll
+.venv/
+venv/
